@@ -75,3 +75,75 @@ python "Data_set_Bike_analyst.py"
 Pastikan dataset sumber tersedia di:
 
 `data/raw/hour.csv`
+
+
+## Data Cleaning Process
+
+Proses Data Cleaning dilakukan menggunakan Python dan Pandas. Kode dipisahkan menjadi beberapa file berdasarkan tahapan pengerjaan.
+
+### Menghapus Data Duplikat
+File: `01_hapus_duplikat.py`
+
+- Memeriksa data duplikat.
+- Menghapus baris yang terduplikasi.
+- Menyimpan hasil ke `data/interim/hour_no_duplicates.csv`.
+
+### Standarisasi Teks
+File: `02_standarisasi_teks.py`
+
+- Memeriksa kolom bertipe teks.
+- Menggunakan `str.strip()` untuk menghapus spasi berlebih.
+- Menggunakan `str.title()` untuk menyeragamkan format huruf jika diperlukan.
+- Menyimpan hasil ke `data/interim/hour_standardized.csv`.
+
+### Standarisasi Tanggal
+File: `03_standarisasi_tanggal.py`
+
+- Memeriksa format tanggal pada kolom `dteday`.
+- Mengubah dan memvalidasi format tanggal.
+- Menyimpan hasil ke `data/interim/hour_date_clean.csv`.
+
+### Validasi Data
+File: `04_validasi_data.py`
+
+Melakukan pemeriksaan:
+- Missing values.
+- Data duplikat.
+- Tanggal tidak valid.
+- Rentang nilai kategori.
+- Konsistensi jumlah penyewaan (`cnt`).
+
+Hasil pemeriksaan menunjukkan tidak ditemukan masalah pada pemeriksaan tersebut.
+
+### Export Final Dataset
+File: `05_export_final.py`
+
+- Menyimpan hasil akhir Data Cleaning.
+- Menggunakan `index=False`.
+- Memeriksa kembali hasil ekspor.
+
+File akhir: `data/processed/hour_final_clean.csv`
+
+## Final Dataset Results
+
+| Keterangan | Hasil |
+|---|---:|
+| Jumlah baris | 17.379 |
+| Jumlah kolom | 17 |
+| Missing values | 0 |
+| Data duplikat | 0 |
+
+Dataset final berhasil disimpan dan siap digunakan untuk proses analisis data selanjutnya.
+
+## How to Run
+
+Aktifkan virtual environment, kemudian jalankan setiap script dari folder utama proyek:
+
+```bash
+python scripts/cleaning/01_hapus_duplikat.py
+python scripts/cleaning/02_standarisasi_teks.py
+python scripts/cleaning/03_standarisasi_tanggal.py
+python scripts/cleaning/04_validasi_data.py
+python scripts/cleaning/05_export_final.py
+```
+
